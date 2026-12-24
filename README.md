@@ -53,3 +53,20 @@ A design report (`part_1_report.pdf`) for the simple UNIX-like file system of th
 A C++ prototype of file protection with the access control matrix model. The system has users and files, and each file has an access control list. Each entry in the list gives a user and a right: owner, read or write. Commands add and delete users, files and rights, change the current user and show the access control list of a file (`help` shows all commands). The program loads its state from a text file and can save it again. `disk` is a sample state file.
 
 Known problem: the first menu prints "Error, invalid choice." after a valid choice, because the test of the choice is inverted. The program then continues correctly.
+
+## Build and run
+
+`build.sh` builds all projects into `build/`. It needs a C++ compiler and a JDK.
+
+```bash
+./build.sh
+build/simple_sh                                          # proj1_shell
+java -cp build/proj2_task1 Primes 100                    # proj2_task1
+java -cp build/proj2_task1 Fibonacci 20
+java -cp build/proj2_task2 barbershop.Driver -n 3        # proj2_task2, Ctrl-C to stop
+java -cp build/proj2_task3 philosophers.Driver -s 1.0    # proj2_task3, Ctrl-C to stop
+java -cp build/proj2_task3 dowork.TestIt
+(cd proj3_task2 && ../build/file_protection)             # proj3_task2: choose 1, then load "disk"
+```
+
+The project makefiles are from the class system. Their `all` target copies the program into `~/bin`. The `solaris` version of the shell does not compile with current C compilers without changes.

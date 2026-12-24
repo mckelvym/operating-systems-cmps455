@@ -4,6 +4,7 @@
 // February 13, 2008
 
 #include <cstring>
+#include <libgen.h> // basename
 #include <iostream>
 #include <sys/wait.h> // wait
 #include <sys/types.h> // pid_t
